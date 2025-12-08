@@ -24,18 +24,21 @@
     <header>
       <nav class="navbar">
         <div class="logo">
-          <img
-            src="{{ asset('assets/logo/brandlogo.png') }}"
-            width="100"
-            alt="Lost and Found Logo"
-          />
-        </div>
+          <a href="{{ route('userDashboard') }}">
+              <img
+                  src="{{ asset('assets/logo/brandlogo.png') }}"
+                  width="100"
+                  alt="Lost and Found Logo"
+              />
+          </a>
+      </div>
+      
         <div class="menu-toggle" id="mobile-menu">
           <span class="bar"></span><span class="bar"></span
           ><span class="bar"></span>
         </div>
         <ul class="nav-links">
-          <li><a href="{{ route('home') }}">Home</a></li>
+          <li><a href="{{ route('user.home') }}">Home</a></li>
           <li><a href="{{ route('lostItems') }}">Lost Items</a></li>
           <li><a href="{{ route('foundItems') }}">Found Items</a></li>
           <li><a href="{{ route('report') }}">Report Item</a></li>

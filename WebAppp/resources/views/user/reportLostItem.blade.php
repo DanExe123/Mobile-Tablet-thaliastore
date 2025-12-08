@@ -77,12 +77,14 @@
             <h2 class="card-title">Lost Item - I lost something</h2>
           </div>
 
-          <form
+            <form
             class="form-grid"
-            action="#"
+            action="{{ route('report.store') }}"
             method="post"
             enctype="multipart/form-data"
-          >
+            >
+            @csrf
+      
             <div class="left-col">
               <label class="field-label" for="itemName"
                 >Item Name<span class="req">*</span></label
@@ -176,7 +178,17 @@
                 >
               </label>
 
-              <button class="report-btn" type="submit">Report Item</button>
+              <button id="reportBtn" class="report-btn" type="submit">
+                <span id="btnText">Report Item</span>
+                <span id="btnLoading" style="display:none;">Sending...</span>
+            </button>
+                     
+            @if(session('success'))
+                <div class="success-message" style="color:green; margin-top:10px;">
+                    {{ session('success') }}
+                </div>
+            @endif
+            
             </div>
           </form>
         </section>
@@ -184,5 +196,6 @@
     </main>
 
     <script src="{{ asset('js/admin.js') }}" type="module"></script>
+    <script src="{{ asset('js/loading.js') }}" type="module"></script>
   </body>
 </html>

@@ -25,12 +25,14 @@
     <header>
       <nav class="navbar">
         <div class="logo">
-          <img
-            src="{{ asset('assets/logo/Logologin.png') }}"
-            width="100"
-            alt="Lost and Found Logo"
-          />
-        </div>
+          <a href="{{ route('userDashboard') }}">
+              <img
+                  src="{{ asset('assets/logo/brandlogo.png') }}"
+                  width="100"
+                  alt="Lost and Found Logo"
+              />
+          </a>
+      </div>
 
         <!-- Hamburger Icon for Mobile -->
         <div class="menu-toggle" id="mobile-menu">

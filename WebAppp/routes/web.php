@@ -4,7 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\UserDashboardController;
+use App\Http\Controllers\UserHomeController;
+use App\Http\Controllers\ReportController;
 
+Route::post('/reportItem', [ReportController::class, 'store'])->name('report.store');
 Route::get('/createAccount', [RegisterController::class, 'createAccount'])->name('createAccount');
 Route::post('/createAccount', [RegisterController::class, 'storeAccount'])->name('storeAccount');
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
@@ -17,6 +20,7 @@ Route::post('/logout', function () {
 })->name('logout');
 
 Route::get('/userDashboard', [UserDashboardController::class, 'index'])->name('userDashboard');
+Route::get('/userhome', [UserHomeController::class, 'index'])->name('user.home');
 
 
 /* Routes for User */
@@ -26,7 +30,7 @@ Route::get('/', function () {
 })->name('index');
 
 Route::get('/home', function () {
-    return view('user.home');
+    return view('home');
 })->name('home');
 
 // Route::get('/createAccount', function () {
