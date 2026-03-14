@@ -1,0 +1,8 @@
+# Ignore symlinks and other projects
+agency-webapp/
+storage/
+
+# Common ignores
+node_modules/
+.git/
+*.log
